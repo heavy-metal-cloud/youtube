@@ -1,0 +1,30 @@
+### /etc/network/interfaces
+### Update the file above with these details to set up the NICs
+### Then run this command to bring the interfaces up:
+### `ifup nic0`
+### `ifup nic3`
+
+# Network 1: Management, Ceph Public, VM Traffic
+# (This interface uses a bridge so VMs can share your 10G link)
+auto nic2
+iface nic2 inet manual
+
+auto vmbr0
+iface vmbr0 inet static
+        address 192.168.3.5/24
+        gateway 192.168.3.1
+        bridge-ports nic2
+        bridge-stp off
+        bridge-fd 0
+
+# Network 2: Ceph Cluster Network (Raw interface, no bridge)
+#### (NOTE: Commented out for now, until I set this network up)
+# IMPORTANT!!!! Don't forget the "auto" statement below or NIC won't be in an "UP" state after the next reboot
+#auto nic3
+#iface nic3 inet static
+#        address 10.10.10.12/24
+
+# Network 3: Corosync Network (Raw interface, no bridge)
+auto nic0
+iface nic0 inet static
+        address 10.10.20.12/24
