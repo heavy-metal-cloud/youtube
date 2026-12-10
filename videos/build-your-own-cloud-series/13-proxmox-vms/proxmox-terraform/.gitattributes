@@ -1,0 +1,34 @@
+# ==============================================================================
+# Normalize line endings so the Terraform (and shell) files are always LF,
+# regardless of the editor/OS used to author them. These configs are applied
+# from an Ubuntu server, so Unix (LF) newlines are required.
+#
+# `* text=auto` makes Git normalize text files to LF in the repo; the explicit
+# rules below pin Terraform + docs to LF on checkout too, even on Windows.
+# ==============================================================================
+
+# Treat everything as text and normalize to LF in the repository.
+* text=auto
+
+# Terraform + related config: always LF.
+*.tf              text eol=lf
+*.tfvars          text eol=lf
+*.tfvars.example  text eol=lf
+*.tfvars.cephexample text eol=lf
+*.tfvars.*        text eol=lf
+*.tfstate         text eol=lf
+*.tfstate.*       text eol=lf
+.hcl              text eol=lf
+*.lock.hcl        text eol=lf
+
+# Docs and shell scripts: always LF.
+*.md              text eol=lf
+*.sh              text eol=lf
+
+# Binary assets: never touch line endings.
+*.img             binary
+*.qcow2           binary
+*.iso             binary
+*.png             binary
+*.jpg             binary
+*.gz              binary
